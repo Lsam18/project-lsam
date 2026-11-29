@@ -288,35 +288,23 @@ document.addEventListener('DOMContentLoaded', () => {
     'MITRE ATT&CK': 'Detection mapping, coverage analysis, adversary emulation and structured analyst triage.',
     'Splunk & Cloud SIEM': 'SPL, AWS GuardDuty ingestion, dashboards, severity KPIs and cloud threat monitoring.'
   };
-  const map = document.getElementById('skill-map');
-  const svg = map?.querySelector('.skill-lines');
-  const nodes = [...document.querySelectorAll('.skill-node')];
-  const drawConnections = () => {
-    if (!map || !svg) return;
-    const box = map.getBoundingClientRect();
-    svg.innerHTML = '';
-    const core = nodes.find((node) => node.classList.contains('core'));
-    if (!core) return;
-    const coreBox = core.getBoundingClientRect();
-    nodes.filter((node) => node !== core).forEach((node) => {
-      const nodeBox = node.getBoundingClientRect();
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', coreBox.left - box.left + coreBox.width / 2);
-      line.setAttribute('y1', coreBox.top - box.top + coreBox.height / 2);
-      line.setAttribute('x2', nodeBox.left - box.left + nodeBox.width / 2);
-      line.setAttribute('y2', nodeBox.top - box.top + nodeBox.height / 2);
-      line.dataset.target = node.dataset.skill;
-      svg.appendChild(line);
-    });
+  const defensePhaseData = {
+    detect: { index: '01', label: 'DETECT', title: 'Signal engineering', statement: 'Actionable alerts—not dashboard noise.', body: 'Convert raw telemetry into high-fidelity detections mapped to adversary behavior.', items: ['KQL analytics and correlation rules', 'MITRE ATT&CK coverage mapping', 'Sentinel and Defender XDR telemetry'] },
+    triage: { index: '02', label: 'TRIAGE', title: 'Evidence-first prioritization', statement: 'Prove what matters before it burns time.', body: 'Enrich, validate and rank alerts using identity, endpoint and cloud context.', items: ['Entity and asset context', 'Severity and blast-radius validation', 'False-positive rejection with evidence'] },
+    investigate: { index: '03', label: 'INVESTIGATE', title: 'Attack-path reconstruction', statement: 'Turn disconnected events into one defensible truth.', body: 'Correlate identities, devices and activity into an evidence-led incident timeline.', items: ['Identity and endpoint correlation', 'Attack timelines and pivot trails', 'Hypothesis-driven evidence collection'] },
+    respond: { index: '04', label: 'RESPOND', title: 'Containment and recovery', statement: 'Reduce impact. Preserve evidence. Improve the system.', body: 'Translate findings into proportionate containment, escalation and lasting defensive change.', items: ['Containment and escalation guidance', 'Stakeholder-ready incident narrative', 'Post-incident detection improvements'] }
   };
-  nodes.forEach((node) => node.addEventListener('click', () => {
-    nodes.forEach((item) => item.classList.toggle('active', item === node));
-    svg?.querySelectorAll('line').forEach((line) => line.classList.toggle('active', line.dataset.target === node.dataset.skill || node.classList.contains('core')));
-    const intel = document.getElementById('skill-intel');
-    if (intel) intel.innerHTML = `<small>CAPABILITY INTELLIGENCE</small><h3>${escapeHtml(node.dataset.skill)}</h3><p>${escapeHtml(skillData[node.dataset.skill])}</p>`;
-  }));
-  drawConnections();
-  window.addEventListener('resize', drawConnections, { passive: true });
+  const phaseButtons = [...document.querySelectorAll('[data-phase]')];
+  const defenseDetail = document.getElementById('defense-detail');
+  const renderDefensePhase = (phase) => {
+    const data = defensePhaseData[phase];
+    if (!data || !defenseDetail) return;
+    phaseButtons.forEach((button) => button.classList.toggle('active', button.dataset.phase === phase));
+    defenseDetail.classList.remove('phase-in');
+    defenseDetail.innerHTML = `<div class="defense-code"><span>PHASE ${data.index} / ${data.label}</span><strong>${data.title}</strong><p>${data.body}</p></div><div class="defense-output"><small>OPERATIONAL OUTPUT</small><h3>${data.statement}</h3><ul>${data.items.map((item) => `<li>${item}</li>`).join('')}</ul></div>`;
+    requestAnimationFrame(() => defenseDetail.classList.add('phase-in'));
+  };
+  phaseButtons.forEach((button) => button.addEventListener('click', () => renderDefensePhase(button.dataset.phase)));
 
   // Local retrieval assistant grounded in the complete portfolio data.
   const panel = document.getElementById('ai-panel');

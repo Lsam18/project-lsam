@@ -31,6 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const topbar = document.querySelector('.topbar');
   const heroArt = document.querySelector('.hero-art');
   const heroName = document.querySelector('.hero-name');
+  const oracleModes = ['oracle', 'sentinel', 'phantom'];
+  const oracleDesigns = {
+    oracle: { src: 'assets/images/cyber-oracle.png', alt: 'Oracle cybernetic security figure' },
+    sentinel: { src: 'assets/images/cyber-sentinel.png', alt: 'Armored Sentinel cybernetic security figure' },
+    phantom: { src: 'assets/images/cyber-phantom.png', alt: 'Translucent Phantom cybernetic security figure' }
+  };
+  let oracleModeIndex = 0;
+  let oracleTimer;
   let pointerX = 0;
   let pointerY = 0;
   let framePending = false;
@@ -59,6 +67,42 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
   window.addEventListener('scroll', requestPaint, { passive: true });
   requestPaint();
+
+  const setOracleMode = (mode) => {
+    if (!heroArt || !oracleModes.includes(mode)) return;
+    oracleModeIndex = oracleModes.indexOf(mode);
+    oracleModes.forEach((item) => heroArt.classList.toggle(`mode-${item}`, item === mode));
+    const image = heroArt.querySelector('img');
+    const design = oracleDesigns[mode];
+    if (image && design && !image.src.endsWith(design.src)) {
+      heroArt.classList.add('design-changing');
+      window.setTimeout(() => {
+        const finishSwap = () => heroArt.classList.remove('design-changing');
+        image.addEventListener('load', finishSwap, { once: true });
+        image.src = design.src;
+        image.alt = design.alt;
+        if (image.complete) finishSwap(); else window.setTimeout(finishSwap, 900);
+      }, 180);
+    }
+    document.querySelectorAll('[data-oracle-control]').forEach((button) => button.classList.toggle('active', button.dataset.oracleControl === mode));
+    const label = heroArt.querySelector('.oracle-mode');
+    if (label) label.textContent = `DESIGN / ${mode.toUpperCase()}`;
+    heroArt.dataset.oracleMode = mode.toUpperCase();
+  };
+  const startOracleSequence = () => {
+    clearTimeout(oracleTimer);
+    oracleTimer = window.setTimeout(() => {
+      oracleModeIndex = (oracleModeIndex + 1) % oracleModes.length;
+      setOracleMode(oracleModes[oracleModeIndex]);
+      startOracleSequence();
+    }, 4200);
+  };
+  document.querySelectorAll('[data-oracle-control]').forEach((button) => button.addEventListener('click', () => {
+    setOracleMode(button.dataset.oracleControl);
+    startOracleSequence();
+  }));
+  Object.values(oracleDesigns).forEach(({ src }) => { const image = new Image(); image.src = src; });
+  if (heroArt) startOracleSequence();
 
   document.addEventListener('pointermove', (e) => {
     const card = e.target.closest?.('.project-card');

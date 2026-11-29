@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/magic.css?v=4">
+  <link rel="stylesheet" href="assets/css/magic.css?v=11">
   <link rel="stylesheet" href="assets/css/modal.css">
 </head>
 <body>
@@ -40,10 +40,24 @@
         <div><b>Security engineering / Based in Sri Lanka</b><small>Work footprint — Sri Lanka · Australia · United States · Germany</small></div>
       </div>
       <h1 class="hero-name" aria-label="Lakshan Sameer"><span class="solid reveal">LAKSHAN</span><span class="outline reveal">SAMEER</span></h1>
-      <div class="hero-art reveal"><img src="assets/images/cyber-oracle.png" alt="Abstract black chrome cybernetic figure dissolving into orange data particles"></div>
+      <div class="hero-art mode-oracle reveal" data-oracle-mode="ORACLE">
+        <img src="assets/images/cyber-oracle.png" alt="Abstract cybernetic security figure">
+        <span class="oracle-scanline" aria-hidden="true"></span>
+        <small class="oracle-mode" aria-hidden="true">DESIGN / ORACLE</small>
+      </div>
+      <div class="oracle-controls reveal" aria-label="Choose cybernetic figure design">
+        <button class="active" type="button" data-oracle-control="oracle"><i>01</i><span>Oracle</span></button>
+        <button type="button" data-oracle-control="sentinel"><i>02</i><span>Sentinel</span></button>
+        <button type="button" data-oracle-control="phantom"><i>03</i><span>Phantom</span></button>
+      </div>
       <div class="hero-copy reveal">
         <p>I engineer <em>calm</em> inside digital chaos—turning threat signals into resilient defenses.</p>
         <a class="round-link" href="#work" aria-label="Explore selected work">↘</a>
+      </div>
+      <div class="hero-id-signal reveal" aria-label="Lakshan Sameer identity signal">
+        <span><img src="assets/images/lakshan-sameer-2026.jpg" alt="Lakshan Sameer"><b aria-hidden="true"></b></span>
+        <div><small>OPERATOR ID / VERIFIED</small><strong>LAKSHAN SAMEER</strong><i>HUMAN OVERRIDE · LS/28</i></div>
+        <em aria-hidden="true">98.7</em>
       </div>
       <div class="hero-role reveal">SOC Analyst<br><span>&amp; Security Engineer</span><small>Public identity: Lakshan Sameer · Legal name: Lakshan Sameera</small></div>
       <div class="scroll-note">Scroll to investigate <b>↓</b></div>
@@ -199,19 +213,21 @@
     </section>
 
     <section class="constellation section-pad" id="constellation">
-      <div class="section-intro"><div class="eyebrow reveal">// Connected capability graph</div><p class="body-copy reveal">Select a capability to reveal its operational relationships.</p></div>
-      <h2 class="display reveal">THE SECURITY<br><i>CONSTELLATION.</i></h2>
-      <div class="skill-map reveal" id="skill-map">
-        <svg class="skill-lines" aria-hidden="true"></svg>
-        <button class="skill-node core" data-skill="SOC Operations" style="--x:50;--y:48">SOC<br>OPS</button>
-        <button class="skill-node" data-skill="Microsoft Sentinel" style="--x:22;--y:22">SENTINEL</button>
-        <button class="skill-node" data-skill="KQL Detection Engineering" style="--x:48;--y:13">KQL</button>
-        <button class="skill-node" data-skill="Defender XDR" style="--x:77;--y:24">XDR</button>
-        <button class="skill-node" data-skill="Identity Threats" style="--x:84;--y:55">IDENTITY</button>
-        <button class="skill-node" data-skill="Incident Response" style="--x:69;--y:82">RESPONSE</button>
-        <button class="skill-node" data-skill="MITRE ATT&CK" style="--x:38;--y:84">MITRE</button>
-        <button class="skill-node" data-skill="Splunk & Cloud SIEM" style="--x:15;--y:62">SPLUNK</button>
-        <div class="skill-intel" id="skill-intel"><small>SELECT NODE</small><h3>Operational knowledge, connected.</h3><p>Every capability maps to real experience, tools and delivered projects.</p></div>
+      <div class="section-intro"><div class="eyebrow reveal">// How I operate under pressure</div><p class="body-copy reveal">A practical defense lifecycle—not a list of tools. Select a phase to see how a threat signal becomes a defensible decision.</p></div>
+      <h2 class="display reveal">FROM SIGNAL<br>TO <i>RESPONSE.</i></h2>
+      <div class="defense-system reveal" id="defense-system">
+        <header class="defense-system-head"><span><i></i> DEFENSE WORKFLOW / READY</span><b>MICROSOFT SECURITY + CLOUD SIEM</b></header>
+        <nav class="defense-phases" aria-label="Security defense lifecycle">
+          <button class="active" type="button" data-phase="detect"><span>01</span><strong>Detect</strong><small>See the signal</small></button>
+          <button type="button" data-phase="triage"><span>02</span><strong>Triage</strong><small>Prove priority</small></button>
+          <button type="button" data-phase="investigate"><span>03</span><strong>Investigate</strong><small>Build the truth</small></button>
+          <button type="button" data-phase="respond"><span>04</span><strong>Respond</strong><small>Reduce impact</small></button>
+        </nav>
+        <div class="defense-detail" id="defense-detail" aria-live="polite">
+          <div class="defense-code"><span>PHASE 01 / DETECT</span><strong>Signal engineering</strong><p>Convert raw telemetry into high-fidelity detections mapped to adversary behavior.</p></div>
+          <div class="defense-output"><small>OPERATIONAL OUTPUT</small><h3>Actionable alerts—not dashboard noise.</h3><ul><li>KQL analytics and correlation rules</li><li>MITRE ATT&amp;CK coverage mapping</li><li>Sentinel and Defender XDR telemetry</li></ul></div>
+        </div>
+        <div class="defense-stack"><span>MICROSOFT SENTINEL</span><span>DEFENDER XDR</span><span>KQL</span><span>SPLUNK</span><span>ENTRA ID</span><span>MITRE ATT&amp;CK</span></div>
       </div>
     </section>
 
@@ -278,12 +294,18 @@
     <section class="journey section-pad" id="journey">
       <div class="eyebrow reveal">// Field log</div>
       <h2 class="display reveal">EXPERIENCE<br><i>IN MOTION.</i></h2>
+      <div class="journey-layout">
       <div class="timeline">
         <article class="timeline-item reveal"><time>2026 — NOW</time><div><h3>Security Specialist — MXDR365 | Security Analyst</h3><p>Patriot Consulting Technology Group · Managed detection and response across Microsoft security platforms.</p></div></article>
         <article class="timeline-item reveal"><time>2025 — NOW</time><div><h3>Security Engineer / SOC</h3><p>DIMIYA Tech · SOC technologies, cloud security, detections and automated response workflows.</p></div></article>
         <article class="timeline-item reveal"><time>2025</time><div><h3>Cyber Security Analyst</h3><p>NOVAIZE · Research and testing for an AI-driven threat detection engine.</p></div></article>
         <article class="timeline-item reveal"><time>2024</time><div><h3>Cyber Security Engineer Intern</h3><p>MillenniumIT ESP · Microsoft Sentinel, FortiSIEM, DCRs, KQL and enterprise SOC implementations.</p></div></article>
         <article class="timeline-item education reveal"><time>MAY 2025</time><div><h3>BSc (Hons) Computer Security</h3><p>University of Plymouth · First Class Honours · Final aggregate 70%.</p></div></article>
+      </div>
+      <figure class="journey-portrait reveal">
+        <div><img src="assets/images/lakshan-sameer-2026.jpg" alt="Lakshan Sameer"></div>
+        <figcaption><span>PROFILE / 2026</span><strong>THE PERSON<br>BEHIND THE PRACTICE.</strong><small>Security specialist · SOC analyst · Engineer</small></figcaption>
+      </figure>
       </div>
     </section>
 
@@ -308,7 +330,7 @@
 
   <script src="js/projects.js"></script>
   <script src="js/credly.js"></script>
-  <script src="js/magic.js"></script>
+  <script src="js/magic.js?v=4"></script>
   <script src="js/threat-snapshot.js"></script>
   <script src="js/intelligence.js"></script>
   <script src="js/medium-feed.js"></script>
